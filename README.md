@@ -80,10 +80,11 @@ The path is matched exactly and case-sensitively, so `/Hello` and `/HELLO` are n
 
 ## Where the code lives
 
-Two source files hold the whole server.
+Two source files hold the whole server, and the manifest beside them declares how it runs.
 
 - `src/index.js` opens the port. It reads `PORT` once at startup (`Number(process.env.PORT ?? 3000)`), creates the server around `handleRequest`, listens on `127.0.0.1`, and prints the listening line. It holds no routing logic.
 - `src/handler.js` holds `handleRequest(req, res)`, its only export and the only function that decides between the 200 and the 404. It imports nothing; the request and the response arrive as its arguments.
+- `package.json` sets `"type": "module"` so Node.js reads the two source files as ES modules, declares the `engines.node` floor `">=22.23.5"` that the `node --version` check above verifies, and defines the two scripts the earlier sections use — `start` runs `node src/index.js` and `test` runs `node --test`.
 
 The contract strings sit in `src/handler.js` as four constants, so each literal exists in exactly one place:
 
