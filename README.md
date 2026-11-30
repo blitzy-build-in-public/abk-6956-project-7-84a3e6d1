@@ -104,12 +104,12 @@ npm test
 
 - `GET /hello` answers `200` with `Content-Type: text/plain; charset=utf-8`, `Content-Length: 11` and the body `Hello world`.
 - A query string is ignored: `GET /hello?name=world` answers with the same `Hello world`.
-- A trailing slash is a different path: `GET /hello/` answers `404` with the body `Not Found`.
-- Matching is case-sensitive: `GET /Hello` answers `404` with the body `Not Found`.
-- An unknown path is rejected: `GET /` answers `404` with the body `Not Found`.
-- A wrong method is rejected: `POST /hello` answers `404` with the body `Not Found`.
-- `HEAD /hello` answers `404` with an empty body, the deviation described below.
-- Malformed request targets — `//`, `http://` and `http://[` — are each answered `404`, and a `GET /hello` sent afterwards still answers `200`, which shows the process survived them.
+- A trailing slash is a different path: `GET /hello/` answers `404` with `Content-Type: text/plain; charset=utf-8`, `Content-Length: 9` and the body `Not Found`.
+- Matching is case-sensitive: `GET /Hello` answers `404` with `Content-Type: text/plain; charset=utf-8`, `Content-Length: 9` and the body `Not Found`.
+- An unknown path is rejected: `GET /` answers `404` with `Content-Type: text/plain; charset=utf-8`, `Content-Length: 9` and the body `Not Found`.
+- A wrong method is rejected: `POST /hello` answers `404` with `Content-Type: text/plain; charset=utf-8`, `Content-Length: 9` and the body `Not Found`.
+- `HEAD /hello` answers `404` with `Content-Type: text/plain; charset=utf-8` and an empty body, the deviation described below.
+- Malformed request targets — `//`, `http://` and `http://[` — are each answered `404` with `Content-Type: text/plain; charset=utf-8`, `Content-Length: 9` and the body `Not Found`, and a `GET /hello` sent afterwards still answers `200`, which shows the process survived them.
 
 ## Troubleshooting
 
